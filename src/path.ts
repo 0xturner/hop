@@ -1,14 +1,11 @@
 import type { Week } from "./calendar.ts";
+import { CELL, cellX, cellY, graphWidth, weekTotals } from "./graph.ts";
 
-export const PITCH = 16;
-export const CELL = 12;
 export const BALL_RADIUS = 5;
-export const MARGIN = 8;
-/** Clear space above the graph. Must fit the ball at MAX_LIFT over the top row. */
-export const HEADROOM = 84;
 
 const GRAVITY = 1050;
 const START = 0.5;
+/** Keeps the ball inside HEADROOM when it leaps from the top row. */
 const MAX_LIFT = 72;
 
 /** One arc of the ball, up from `from` to `apex` and down to `to`. */
@@ -26,10 +23,6 @@ type Point = { x: number; y: number };
 export type Landing = { week: number; weekday: number; time: number; strength: number };
 
 export type Path = { hops: Hop[]; landings: Landing[]; end: number };
-
-export const cellX = (week: number) => MARGIN + week * PITCH;
-export const cellY = (weekday: number) => HEADROOM + weekday * PITCH;
-export const graphWidth = (weeks: number) => 2 * MARGIN + weeks * PITCH - (PITCH - CELL);
 
 /**
  * The ball lands once per active week, on its first active day. A busier week
@@ -74,7 +67,7 @@ export function planPath(weeks: Week[]): Path {
 
 /** Scaled against a busy week, not the busiest, so one huge week can't flatten the rest. */
 function weekStrengths(weeks: Week[]): number[] {
-  const totals = weeks.map((days) => days.reduce((sum, day) => sum + day.count, 0));
+  const totals = weekTotals(weeks);
   const active = totals.filter((total) => total > 0).sort((a, b) => a - b);
   const busy = active[Math.floor(active.length * 0.9)] ?? 1;
   return totals.map((total) => Math.min(1, Math.sqrt(total / busy)));

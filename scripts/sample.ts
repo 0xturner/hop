@@ -1,7 +1,8 @@
-// Draws the README's example from made-up activity: node scripts/sample.ts
+// Draws the README's examples from made-up activity: node scripts/sample.ts
 import { writeFile } from "node:fs/promises";
 import type { Level, Week } from "../src/calendar.ts";
-import { PALETTES, renderSvg } from "../src/svg.ts";
+import { PALETTES } from "../src/graph.ts";
+import { STYLES } from "../src/styles.ts";
 
 let seed = 7;
 const random = () => (seed = (seed * 48271) % 2147483647) / 2147483647;
@@ -16,6 +17,8 @@ const weeks: Week[] = Array.from({ length: 53 }, (_, week) => {
   });
 });
 
-for (const [theme, palette] of Object.entries(PALETTES)) {
-  await writeFile(`assets/hop-${theme}.svg`, renderSvg(weeks, palette));
+for (const [style, render] of Object.entries(STYLES)) {
+  for (const [theme, palette] of Object.entries(PALETTES)) {
+    await writeFile(`assets/${style}-${theme}.svg`, render(weeks, palette));
+  }
 }

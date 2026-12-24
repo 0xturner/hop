@@ -1,5 +1,5 @@
 name: hop
-description: A ball hops across your GitHub contribution graph. Animated SVG for your profile README.
+description: A hopping ball or a disco dancer crosses your GitHub contribution graph. Animated SVG for your profile README.
 branding:
   icon: activity
   color: purple
@@ -10,6 +10,9 @@ inputs:
   token:
     description: Token used to read the public contribution graph.
     default: ${{ github.token }}
+  style:
+    description: What crosses the graph, either ball or disco.
+    default: ball
   output:
     description: Folder to write hop-light.svg and hop-dark.svg to.
     default: dist

@@ -1,17 +1,30 @@
 # hop
 
+Bring your GitHub contribution graph to life with an animated SVG for your profile README. Choose from two styles.
+
+## Styles
+
+### `ball`
+
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/hop-dark.svg">
-  <img alt="A ball hopping across a year of GitHub contributions" src="assets/hop-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/ball-dark.svg">
+  <img alt="A ball hopping across a year of GitHub contributions" src="assets/ball-light.svg">
 </picture>
 
-A ball hops across your GitHub contribution graph and colors it in. Your activity drives the bounce:
+A ball hops across your year and colors it in.
 
 - The ball lands once in every active week.
 - Busier weeks hit harder and launch the ball higher.
 - Time off becomes one long leap.
 
-The result is a plain animated SVG that you can put in your profile README.
+### `disco`
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/disco-dark.svg">
+  <img alt="A disco dancer moonwalking across a year of GitHub contributions" src="assets/disco-light.svg">
+</picture>
+
+A dancer moonwalks across your year. At up to five of your busiest weeks, he stops to point, and your contributions light up like a dance floor.
 
 ## Add it to your profile
 
@@ -30,6 +43,8 @@ The result is a plain animated SVG that you can put in your profile README.
        runs-on: ubuntu-latest
        steps:
          - uses: 0xturner/hop@main
+           with:
+             style: ball # or disco
          - name: Publish to the output branch
            working-directory: dist
            env:
@@ -52,7 +67,7 @@ The result is a plain animated SVG that you can put in your profile README.
    ```html
    <picture>
      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/USERNAME/USERNAME/output/hop-dark.svg">
-     <img alt="A ball hopping across my GitHub contributions" src="https://raw.githubusercontent.com/USERNAME/USERNAME/output/hop-light.svg">
+     <img alt="My GitHub contributions, animated" src="https://raw.githubusercontent.com/USERNAME/USERNAME/output/hop-light.svg">
    </picture>
    ```
 
@@ -62,6 +77,7 @@ The result is a plain animated SVG that you can put in your profile README.
 | --- | --- | --- |
 | `username` | The repository owner | GitHub user whose graph to draw. |
 | `token` | `github.token` | Token used to read the contribution graph. |
+| `style` | `ball` | `ball` or `disco`. |
 | `output` | `dist` | Folder for `hop-light.svg` and `hop-dark.svg`. |
 
 For people who have reduced motion turned on, the SVG shows the finished graph without the animation.
@@ -75,7 +91,7 @@ npm ci
 npm run build      # Bundle the action into dist/
 npm test           # Test the source and the built action
 npm run typecheck
-npm run sample     # Redraw the example in assets/
+npm run sample     # Redraw the examples in assets/
 ```
 
 GitHub runs `dist/index.js` directly, so commit it with your source changes. To see your changes on your own graph, run the **Preview** workflow and download its artifact.

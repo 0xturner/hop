@@ -1,19 +1,8 @@
-import type { Level, Week } from "./calendar.ts";
-import { BALL_RADIUS, CELL, HEADROOM, PITCH, cellX, cellY, graphWidth, planPath } from "./path.ts";
+import type { Week } from "./calendar.ts";
+import { CELL, HEADROOM, PITCH, cellX, cellY, graphWidth } from "./graph.ts";
+import type { Palette } from "./graph.ts";
+import { BALL_RADIUS, planPath } from "./path.ts";
 import type { Hop, Landing } from "./path.ts";
-
-export type Palette = { levels: Record<Level, string>; ball: string };
-
-export const PALETTES = {
-  light: {
-    levels: { 0: "#ebedf0", 1: "#9be9a8", 2: "#40c463", 3: "#30a14e", 4: "#216e39" },
-    ball: "#8250df",
-  },
-  dark: {
-    levels: { 0: "#161b22", 1: "#0e4429", 2: "#006d32", 3: "#26a641", 4: "#39d353" },
-    ball: "#bc8cff",
-  },
-} satisfies Record<string, Palette>;
 
 const HOLD = 2.5;
 const FADE = 0.6;
@@ -23,7 +12,7 @@ const FILL_STEP = 0.04;
 const RISING = "cubic-bezier(.33,.67,.67,1)";
 const FALLING = "cubic-bezier(.33,0,.67,.33)";
 
-export function renderSvg(weeks: Week[], palette: Palette): string {
+export function renderBall(weeks: Week[], palette: Palette): string {
   const { hops, landings, end } = planPath(weeks);
   const duration = round(end + HOLD + FADE, 1);
   const at = (time: number) => `${round((time / duration) * 100, 2)}%`;

@@ -1,7 +1,7 @@
 {
   "name": "hop",
   "version": "0.1.0",
-  "description": "A ball hops across your GitHub contribution graph. Animated SVG for your profile README.",
+  "description": "A hopping ball or a disco dancer crosses your GitHub contribution graph. Animated SVG for your profile README.",
   "license": "MIT",
   "private": true,
   "type": "module",
