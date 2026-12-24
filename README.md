@@ -29,7 +29,7 @@ The result is a plain animated SVG that you can put in your profile README.
      hop:
        runs-on: ubuntu-latest
        steps:
-         - uses: 0xturner/hop@main
+         - uses: 0xturner/hop@v1
          - name: Publish to the output branch
            working-directory: dist
            env:
