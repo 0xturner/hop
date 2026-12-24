@@ -1,0 +1,22 @@
+{
+  "name": "hop",
+  "version": "0.1.0",
+  "description": "A ball hops across your GitHub contribution graph. Animated SVG for your profile README.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "esbuild src/index.ts --bundle --platform=node --target=node24 --format=esm --outfile=dist/index.js",
+    "sample": "node scripts/sample.ts",
+    "test": "node --test test/*.test.ts",
+    "typecheck": "tsc"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.1.2"
+  }
+}
